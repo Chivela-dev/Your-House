@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamp Login Animada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="room" id="room">
+    <div class="room-light" id="roomLight"></div>
+
+    <div class="container">
+      <!-- Lado Esquerdo: Candeeiro -->
+      <div class="lamp-area">
+        <div class="lamp">
+          <div class="lamp-head"></div>
+          <div class="lamp-neck"></div>
+          <div class="lamp-pole"></div>
+          <div class="lamp-base"></div>
+          
+          <!-- fio para ligar/desligar -->
+          <div class="pull-cord" id="pullCord" title="Clica para acender/apagar">
+            <div class="cord-line"></div>
+            <div class="cord-knob"></div>
+          </div>
+
+          <!-- Feixe de luz -->
+          <div class="light-beam"></div>
+        </div>
+      </div>
+
+      <!-- Lado Direito: Formulário de Login -->
+      <div class="login-box">
+        <h1>Bem-vindo de volta</h1>
+        <p class="subtitle">Insira seus dados para acessar sua conta</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" placeholder="Username" required>
+          </div>
+
+          <div class="input-group">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" placeholder="Email" required>
+          </div>
+
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+          </div>
+
+          <button type="submit" class="btn-signin">Sign In</button>
+        </form>
+
+        <div class="divider">
+          <span>OR CONTINUE WITH</span>
+        </div>
+
+        <div class="social-buttons">
+          <button type="button" class="btn-social">
+            <i class="fa-brands fa-google"></i> Google
+          </button>
+          <button type="button" class="btn-social">
+            <i class="fa-brands fa-github"></i> GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

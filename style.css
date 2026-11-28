@@ -1,0 +1,326 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: #111111;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.room {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 40%, #1c1b18 0%, #0d0d0d 70%);
+  transition: background 0.5s ease;
+}
+
+/* Brilho ambiente quando a luz está acesa */
+.room.on {
+  background: radial-gradient(circle at 32% 45%, #3a321c 0%, #141414 75%);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 850px;
+  gap: 50px;
+  z-index: 2;
+}
+
+/* --- ESTILO DO CANDEEIRO --- */
+.lamp-area {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.lamp {
+  position: relative;
+  width: 180px;
+  height: 340px;
+}
+
+.lamp-head {
+  position: absolute;
+  top: 20px;
+  left: 35px;
+  width: 110px;
+  height: 55px;
+  background: #222;
+  border-radius: 55px 55px 10px 10px;
+  z-index: 4;
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Lâmpada visível por baixo */
+.lamp-head::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 12px;
+  background: #444;
+  border-radius: 0 0 20px 20px;
+  transition: all 0.3s ease;
+}
+
+.room.on .lamp-head::after {
+  background: #fff5cc;
+  box-shadow: 0 0 25px #ffdb4d, 0 0 50px #ffdb4d;
+}
+
+.lamp-neck {
+  position: absolute;
+  top: 0;
+  left: 85px;
+  width: 10px;
+  height: 25px;
+  background: #2a2a2a;
+  border-radius: 5px;
+}
+
+.lamp-pole {
+  position: absolute;
+  top: 5px;
+  left: 86px;
+  width: 8px;
+  height: 325px;
+  background: linear-gradient(90deg, #1a1a1a, #333, #1a1a1a);
+  z-index: 1;
+}
+
+.lamp-base {
+  position: absolute;
+  bottom: 0;
+  left: 45px;
+  width: 90px;
+  height: 14px;
+  background: #222;
+  border-radius: 10px 10px 2px 2px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Cordão interativo */
+.pull-cord {
+  position: absolute;
+  top: 72px;
+  left: 115px;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pull-cord:active {
+  transform: translateY(18px);
+}
+
+.cord-line {
+  width: 2px;
+  height: 55px;
+  background: #888;
+}
+
+.cord-knob {
+  width: 10px;
+  height: 14px;
+  background: #f5c518;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Feixe de luz cónico */
+.light-beam {
+  position: absolute;
+  top: 72px;
+  left: -40px;
+  width: 260px;
+  height: 265px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 224, 102, 0.45) 0%,
+    rgba(255, 224, 102, 0.12) 60%,
+    rgba(255, 224, 102, 0) 100%
+  );
+  clip-path: polygon(35% 0%, 65% 0%, 100% 100%, 0% 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.room.on .light-beam {
+  opacity: 1;
+}
+
+/* --- FORMULÁRIO DE LOGIN --- */
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 35px 30px;
+  border-radius: 16px;
+  background: rgba(25, 25, 25, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  opacity: 0.35;
+  transform: translateY(5px);
+  transition: all 0.5s ease;
+}
+
+/* O formulário ilumina-se quando a lâmpada acende */
+.room.on .login-box {
+  opacity: 1;
+  transform: translateY(0);
+  background: rgba(34, 32, 26, 0.75);
+  border-color: rgba(245, 197, 24, 0.25);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.login-box h1 {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 15px 13px 42px;
+  background: #141414;
+  border: 1px solid #2c2c2c;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #f5c518;
+}
+
+.btn-signin {
+  width: 100%;
+  padding: 13px;
+  margin-top: 6px;
+  background: #f5c518;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.btn-signin:hover {
+  background: #ffcf24;
+}
+
+.btn-signin:active {
+  transform: scale(0.98);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 22px 0;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #2c2c2c;
+}
+
+.divider span {
+  padding: 0 10px;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-social {
+  flex: 1;
+  padding: 11px;
+  background: #181818;
+  border: 1px solid #2c2c2c;
+  border-radius: 8px;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.btn-social:hover {
+  background: #222;
+  border-color: #444;
+}
+
+/* Responsividade para telemóveis */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .lamp-area {
+    height: 240px;
+    transform: scale(0.75);
+  }
+}
